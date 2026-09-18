@@ -376,8 +376,8 @@ class SmartWebSocketV2(object):
                 parsed_data["52_week_high_price"] = self._unpack_data(binary_data, 363, 371, byte_format="q")[0]
                 parsed_data["52_week_low_price"] = self._unpack_data(binary_data, 371, 379, byte_format="q")[0]
                 best_5_buy_and_sell_data = self._parse_best_5_buy_and_sell_data(binary_data[147:347])
-                parsed_data["best_5_buy_data"] = best_5_buy_and_sell_data["best_5_sell_data"]
-                parsed_data["best_5_sell_data"] = best_5_buy_and_sell_data["best_5_buy_data"]
+                parsed_data["best_5_buy_data"] = best_5_buy_and_sell_data["best_5_buy_data"]
+                parsed_data["best_5_sell_data"] = best_5_buy_and_sell_data["best_5_sell_data"]
 
             if parsed_data["subscription_mode"] == self.DEPTH:
                 parsed_data.pop("sequence_number", None)
