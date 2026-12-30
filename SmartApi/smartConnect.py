@@ -97,13 +97,13 @@ class SmartConnect(object):
         self.root = root or self._rootUrl
         self.timeout = timeout or self._default_timeout
         self.Authorization= None
-        self.clientLocalIP=self.clientLocalIp
-        self.clientPublicIP=self.clientPublicIp
-        self.clientMacAddress=self.clientMacAddress
+        self.clientLocalIP=clientLocalIP or self.clientLocalIp
+        self.clientPublicIP=clientPublicIP or self.clientPublicIp
+        self.clientMacAddress=clientMacAddress or self.clientMacAddress
         self.privateKey=api_key
-        self.accept=self.accept
-        self.userType=self.userType
-        self.sourceID=self.sourceID
+        self.accept=accept or self.accept
+        self.userType=userType or self.userType
+        self.sourceID=sourceID or self.sourceID
 
         # Create SSL context
         self.ssl_context = ssl.create_default_context()
@@ -146,8 +146,8 @@ class SmartConnect(object):
     def requestHeaders(self):
         return{
             "Content-type":self.accept,
-            "X-ClientLocalIP": self.clientLocalIp,
-            "X-ClientPublicIP": self.clientPublicIp,
+            "X-ClientLocalIP": self.clientLocalIP,
+            "X-ClientPublicIP": self.clientPublicIP,
             "X-MACAddress": self.clientMacAddress,
             "Accept": self.accept,
             "X-PrivateKey": self.privateKey,
